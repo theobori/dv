@@ -1,0 +1,56 @@
+* Dependencies visualizer
+:PROPERTIES:
+:CUSTOM_ID: dependencies-visualizer
+:END:
+
+[[https://github.com/theobori/dv/actions/workflows/build-then-test.yml][https://github.com/theobori/dv/actions/workflows/build-then-test.yml/badge.svg]]
+
+[[https://builtwithnix.org][https://builtwithnix.org/badge.svg]]
+
+dv is a KISS Emacs package which contains a tool for visualizing Emacs package dependencies, it's based on the dot program. The aim is to have a graph showing all the dependencies involved, which can be Emacs packages, files or folders.
+
+** Getting started
+:PROPERTIES:
+:CUSTOM_ID: getting-started
+:END:
+To use the project you need [[https://www.gnu.org/software/emacs/][Emacs]] with a version higher or equal than =30.1=, [[https://graphviz.org][Graphviz]] and [[https://www.gnu.org/software/make/][GNU Make]] if you want to build and install it manually.
+
+** Installation
+:PROPERTIES:
+:CUSTOM_ID: installation
+:END:
+
+I suggest you follow the instructions at https://telpa.theobori.cafe. Also, you can perform a manual installation, for example by following the steps at http://xahlee.info/emacs/emacs/emacs_installing_packages.html. Otherwise, feel free to use whichever installation method suits you best, I'm thinking specifically of [[https://github.com/radian-software/straight.el][straight.el]].
+
+** How it works
+:PROPERTIES:
+:CUSTOM_ID: how-it-works
+:END:
+Emacs package metadata retrieval is similar to the =describe-package= function, in that the package cache is first consulted before automatically installing the package from the package archive if it isn't there. In practical terms, Emacs package metadata, at runtime, is represented through =package-desc= objects.
+
+*** Node relationships
+:PROPERTIES:
+:CUSTOM_ID: node-relationships
+:END:
+Several node relationships are possible with the current implementation.
+
+- =package= nodes can only have =package= child nodes.
+- =filepath= nodes can have both =filepath= and =package= child nodes.
+- =dirpath= nodes cannot have parent nodes and can only have =filepath= child nodes.
+
+Circular imports are allowed and supported.
+
+** Example
+:PROPERTIES:
+:CUSTOM_ID: example
+:END:
+Below is an example of an SVG image produced by the =dv-dirpath= Emacs command.
+
+#+caption: example
+[[/assets/example.svg]]
+
+** Contribute
+:PROPERTIES:
+:CUSTOM_ID: contribute
+:END:
+If you want to help the project, you can follow the guidelines in [[./CONTRIBUTING.md][CONTRIBUTING.md]].

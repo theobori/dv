@@ -24,14 +24,14 @@
 ;; You should have received a copy of the GNU General Public License
 ;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-;;; Commentary
+;;; Commentary:
 
 ;; dv is an Emacs package for visualizing dependent ELisp files and required packages.
 ;;
 ;; This package is able to produce an image representing a graph
 ;; of dependencies using Graphviz.
 
-;;; Code
+;;; Code:
 
 (require 'package)
 

@@ -22,7 +22,7 @@
 ;; You should have received a copy of the GNU General Public License
 ;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-;;; Commentary
+;;; Commentary:
 
 ;; Units tests for dv
 
@@ -111,12 +111,12 @@ test should be run via the GNU Makefile"
 				"compat" "emacs"))
 		    ;; ("transient" . ("seq" "compat" "emacs"))
 		    ("transient" . nil)
-		    ("with-editor" . ("compat" "emacs"))
+		    ("with-editor" . ("llama" "cond-let" "compat" "emacs"))
 		    ("llama" . ("compat" "emacs"))
 		    ("magit-section" . ("seq" "llama" "cond-let" "compat" "emacs"))
 		    ("cond-let" . ("emacs"))
 		    ("emacs" . nil)
-		    ;; ("compat" . ("seq" "emacs"))
+		    ;; ("compat" . ("emacs"))
 		    ("compat" . nil)
 		    ("seq" . nil)))
 	(graph (dv-package-create-graph 'magit)))
